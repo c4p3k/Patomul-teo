@@ -1,25 +1,80 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3effb"><title>Patomul Teori</title>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3effb"><title>Patomul Teori</title>
 <style>
-:root{--ink:#29243d;--muted:#77728b;--purple:#7865b4;--lav:#eee9fb;--line:#ece8f2}*{box-sizing:border-box}body{margin:0;background:#f8f7fb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{padding:28px 6vw;background:linear-gradient(125deg,#eee9fb,#f9edf3 65%,#e8f5f1);border-bottom:1px solid var(--line)}.top,main{max-width:1100px;margin:auto}.brand{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:#76699b;font-weight:800}h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:10px 0 8px;letter-spacing:-.04em}.sub{color:#69647b;margin:0;max-width:650px;line-height:1.6}
-main{padding:28px 20px 60px}.welcome{display:flex;gap:16px;align-items:center;justify-content:space-between;background:white;border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:22px}.welcome strong{display:block;margin-bottom:4px}.welcome p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}.count{background:var(--lav);color:#66539e;border-radius:14px;padding:12px 15px;font-weight:800;white-space:nowrap}
-.toolbar{display:flex;margin:18px 0}input{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 15px;font:inherit;background:white;color:var(--ink);outline:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.item{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;text-align:left;cursor:pointer;min-height:145px;color:inherit;transition:.18s}.item:hover{transform:translateY(-2px);border-color:#cfc5e8;box-shadow:0 10px 24px #30234a0c}.num{display:inline-flex;width:34px;height:34px;border-radius:11px;background:var(--lav);align-items:center;justify-content:center;color:#6856a0;font-weight:800;font-size:13px}.item h3{font-size:16px;margin:13px 0 6px}.item p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}.tag{display:inline-block;margin-top:12px;font-size:11px;font-weight:750;color:#6e6485;background:#f4f1f8;border-radius:20px;padding:5px 9px}
-.viewer{margin-top:26px;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:none}.viewer.show{display:block}.viewerhead{padding:16px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.viewerhead h2{font-size:18px;margin:0}.viewerhead p{font-size:12px;color:var(--muted);margin:5px 0 0}.btn{border:0;border-radius:11px;padding:10px 13px;font:inherit;font-size:13px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}.primary{background:var(--purple);color:white}.soft{background:var(--lav);color:#5f4d96}iframe{width:100%;height:min(76vh,850px);border:0;background:#f1eff5}.empty{padding:16px 18px;background:#fff9ed;color:#795d2b;border-top:1px solid #f2e8d3;font-size:13px;line-height:1.55}footer{text-align:center;color:#9892a6;font-size:12px;padding:22px}@media(max-width:560px){header{padding:24px 20px}.welcome{align-items:flex-start}.count{font-size:12px;padding:10px}iframe{height:68vh}}
-</style></head><body>
-<header><div class="top"><div class="brand">Ruang belajar · FKG</div><h1>Patomul Teori</h1><p class="sub">Tempat belajar Patologi Mulut dan Maksilofasial. Buka materi PDF dan belajar bertahap dalam satu tempat.</p></div></header>
-<main><section class="welcome"><div><strong>Hai, selamat belajar! ✨</strong><p>Pilih salah satu dari 13 materi untuk membuka PDF. Unggah file ke folder <b>materi</b> di GitHub dengan nama file yang sesuai.</p></div><div class="count">13 Materi</div></section>
-<div class="toolbar"><input id="search" type="search" placeholder="Cari materi..." aria-label="Cari materi"></div><section class="grid" id="grid" aria-label="Daftar materi"></section>
-<section class="viewer" id="viewer"><div class="viewerhead"><div><h2 id="viewerTitle">Materi</h2><p id="viewerDesc">Dokumen PDF</p></div><div><a class="btn soft" id="newTab" target="_blank" rel="noopener">Buka tab baru ↗</a> <button class="btn primary" id="close">Tutup</button></div></div><iframe id="pdf" title="Penampil materi PDF"></iframe><div class="empty">Jika PDF tidak tampil di browser, tekan <b>Buka tab baru</b>. Pastikan nama file di GitHub sama persis dengan nama file yang tercantum pada daftar.</div></section></main>
+:root{--ink:#29243d;--muted:#77728b;--purple:#7865b4;--lav:#eee9fb;--line:#ece8f2;--mint:#e8f5f1;--pink:#f9edf3}
+*{box-sizing:border-box}body{margin:0;background:#f8f7fb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:28px 6vw;background:linear-gradient(125deg,var(--lav),var(--pink) 65%,var(--mint));border-bottom:1px solid var(--line)}
+.top,main{max-width:1100px;margin:auto}.brand{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:#76699b;font-weight:800}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:10px 0 8px;letter-spacing:-.04em}.sub{color:#69647b;margin:0;max-width:650px;line-height:1.6}
+main{padding:28px 20px 60px}.welcome{display:flex;gap:16px;align-items:center;justify-content:space-between;background:white;border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:22px}
+.welcome strong{display:block;margin-bottom:4px}.welcome p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}.count{background:var(--lav);color:#66539e;border-radius:14px;padding:12px 15px;font-weight:800;white-space:nowrap}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:white;color:#625b76;border-radius:12px;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer}.tab.active{background:var(--purple);border-color:var(--purple);color:white}
+.panel{display:none}.panel.active{display:block}.toolbar{display:flex;margin:18px 0}input{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 15px;font:inherit;background:white;color:var(--ink);outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.item{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;text-align:left;cursor:pointer;min-height:145px;color:inherit;transition:.18s}
+.item:hover{transform:translateY(-2px);border-color:#cfc5e8;box-shadow:0 10px 24px #30234a0c}.num{display:inline-flex;width:34px;height:34px;border-radius:11px;background:var(--lav);align-items:center;justify-content:center;color:#6856a0;font-weight:800;font-size:13px}
+.item h3{font-size:16px;margin:13px 0 6px}.item p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}.tag{display:inline-block;margin-top:12px;font-size:11px;font-weight:750;color:#6e6485;background:#f4f1f8;border-radius:20px;padding:5px 9px}
+.viewer{margin-top:26px;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:none}.viewer.show{display:block}.viewerhead{padding:16px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.viewerhead h2{font-size:18px;margin:0}.viewerhead p{font-size:12px;color:var(--muted);margin:5px 0 0}.btn{border:0;border-radius:11px;padding:10px 13px;font:inherit;font-size:13px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--purple);color:white}.soft{background:var(--lav);color:#5f4d96}iframe{width:100%;height:min(76vh,850px);border:0;background:#f1eff5}
+.notice{padding:16px 18px;background:#fff9ed;color:#795d2b;border:1px solid #f2e8d3;border-radius:14px;font-size:13px;line-height:1.55;margin:12px 0}
+.studybox{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;max-width:720px;margin:18px auto;text-align:center}
+.studybox h2{margin:5px 0 8px}.studybox .muted{color:var(--muted);font-size:14px}
+.flashcard{min-height:230px;border:1px solid #ded6f0;border-radius:18px;background:linear-gradient(135deg,#f1edfb,#fff8fb);display:flex;align-items:center;justify-content:center;padding:28px;font-size:20px;font-weight:700;line-height:1.5;cursor:pointer;white-space:pre-wrap}
+.controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px}.progress{font-size:13px;color:var(--muted);margin:12px}
+.quizquestion{font-size:19px;font-weight:750;line-height:1.5;margin:18px 0}.answers{display:grid;gap:10px;text-align:left}.answer{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 15px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.answer:hover{border-color:#b7a9dc}.answer.correct{background:#edf8f0;border-color:#8ac39a}.answer.wrong{background:#fff0f0;border-color:#e2a0a0}
+.feedback{margin-top:15px;text-align:left;padding:13px;border-radius:12px;background:#f5f2fa;font-size:14px;line-height:1.5}.small{font-size:12px;color:var(--muted)}
+footer{text-align:center;color:#9892a6;font-size:12px;padding:22px}
+@media(max-width:560px){header{padding:24px 20px}.welcome{align-items:flex-start}.count{font-size:12px;padding:10px}iframe{height:68vh}.flashcard{min-height:200px;font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">Ruang belajar · FKG</div><h1>Patomul Teori</h1><p class="sub">Tempat belajar Patologi Mulut dan Maksilofasial. Baca materi, hafalkan konsep, lalu uji pemahamanmu.</p></div></header>
+<main>
+<section class="welcome"><div><strong>Hai, selamat belajar! ✨</strong><p>Semua materi, flashcard, dan latihan soal akan dikumpulkan dalam satu tempat.</p></div><div class="count">13 Materi</div></section>
+<nav class="tabs" aria-label="Menu belajar">
+<button class="tab active" data-tab="materi">📚 Materi PDF</button><button class="tab" data-tab="flashcard">🗂️ Flashcard</button><button class="tab" data-tab="kuis">✍️ Kuis</button>
+</nav>
+<section class="panel active" id="materi">
+<div class="toolbar"><input id="search" type="search" placeholder="Cari materi..." aria-label="Cari materi"></div>
+<section class="grid" id="grid" aria-label="Daftar materi"></section>
+<section class="viewer" id="viewer"><div class="viewerhead"><div><h2 id="viewerTitle">Materi</h2><p id="viewerDesc">Dokumen PDF</p></div><div><a class="btn soft" id="newTab" target="_blank" rel="noopener">Buka tab baru ↗</a> <button class="btn primary" id="close">Tutup</button></div></div><iframe id="pdf" title="Penampil materi PDF"></iframe><div class="notice">Jika PDF tidak tampil di browser, tekan <b>Buka tab baru</b>. Pastikan nama file di GitHub sama persis dengan nama file pada daftar.</div></section>
+</section>
+<section class="panel" id="flashcard">
+<div class="notice" id="flashNotice">Flashcard interaktif sudah disiapkan. Konten kartu akan diisi berdasarkan 13 PPT Patomul setelah PDF-nya tersedia, supaya istilah dan jawabannya sesuai materi dosen.</div>
+<div class="studybox"><div class="small" id="flashTopic">FLASHCARD PATOMUL</div><h2 id="flashTitle">Kartu belajar belum tersedia</h2><div class="flashcard" id="flashFace" role="button" tabindex="0" aria-label="Balik kartu">Upload 13 PDF materi terlebih dahulu untuk membuat flashcard yang sesuai sumber.</div><div class="progress" id="flashProgress">0 / 0 kartu</div><div class="controls"><button class="btn soft" id="flashPrev">← Sebelumnya</button><button class="btn primary" id="flip">Lihat jawaban</button><button class="btn soft" id="flashNext">Berikutnya →</button><button class="btn soft" id="shuffle">Acak kartu</button></div></div>
+</section>
+<section class="panel" id="kuis">
+<div class="notice" id="quizNotice">Mode kuis pilihan ganda sudah disiapkan. Soal, kunci, dan pembahasan akan dibuat dari isi 13 PPT setelah PDF diunggah. Aku tidak akan mengarang soal di luar materi.</div>
+<div class="studybox"><div class="small">LATIHAN SOAL PATOMUL</div><h2 id="quizTitle">Kuis belum tersedia</h2><div class="quizquestion" id="question">Upload 13 PDF materi terlebih dahulu agar latihan soal dan pembahasannya benar-benar berdasarkan PPT.</div><div class="answers" id="answers"></div><div class="feedback" id="quizFeedback" hidden></div><div class="progress" id="quizProgress">0 soal</div><div class="controls"><button class="btn primary" id="nextQuestion" disabled>Soal berikutnya →</button></div></div>
+</section>
+</main>
 <footer>Patomul Teori · Teman belajar Patologi Mulut &amp; Maksilofasial</footer>
 <script>
-// Upload PDF ke folder "materi" di GitHub dengan nama materi-01.pdf sampai materi-13.pdf.
-// Judul dapat diganti setelah judul dari 13 PPT tersedia.
-const materials=[
-{title:"Materi 01",file:"materi-01.pdf",desc:"PDF 1 dari 13"},{title:"Materi 02",file:"materi-02.pdf",desc:"PDF 2 dari 13"},{title:"Materi 03",file:"materi-03.pdf",desc:"PDF 3 dari 13"},{title:"Materi 04",file:"materi-04.pdf",desc:"PDF 4 dari 13"},{title:"Materi 05",file:"materi-05.pdf",desc:"PDF 5 dari 13"},{title:"Materi 06",file:"materi-06.pdf",desc:"PDF 6 dari 13"},{title:"Materi 07",file:"materi-07.pdf",desc:"PDF 7 dari 13"},{title:"Materi 08",file:"materi-08.pdf",desc:"PDF 8 dari 13"},{title:"Materi 09",file:"materi-09.pdf",desc:"PDF 9 dari 13"},{title:"Materi 10",file:"materi-10.pdf",desc:"PDF 10 dari 13"},{title:"Materi 11",file:"materi-11.pdf",desc:"PDF 11 dari 13"},{title:"Materi 12",file:"materi-12.pdf",desc:"PDF 12 dari 13"},{title:"Materi 13",file:"materi-13.pdf",desc:"PDF 13 dari 13"}];
+// PDF: simpan di folder "materi" dengan nama materi-01.pdf sampai materi-13.pdf.
+// Setelah isi PPT tersedia, tambahkan kartu ke flashcards dan soal ke quizData di bawah.
+const materials=Array.from({length:13},(_,i)=>({title:`Materi ${String(i+1).padStart(2,"0")}`,file:`materi-${String(i+1).padStart(2,"0")}.pdf`,desc:`PDF ${i+1} dari 13`}));
+const flashcards=[]; // Format: {topic:"Topik", front:"Pertanyaan", back:"Jawaban"}
+const quizData=[]; // Format: {topic:"Topik", question:"Soal", options:["A","B","C","D"], answer:0, explanation:"Pembahasan"}
 const grid=document.getElementById("grid"),viewer=document.getElementById("viewer"),pdf=document.getElementById("pdf");
 function openMaterial(m){const url="materi/"+encodeURIComponent(m.file);document.getElementById("viewerTitle").textContent=m.title;document.getElementById("viewerDesc").textContent=m.desc+" · "+m.file;pdf.src=url;document.getElementById("newTab").href=url;viewer.classList.add("show");viewer.scrollIntoView({behavior:"smooth",block:"start"});}
 function render(list){grid.innerHTML="";list.forEach(m=>{const n=materials.indexOf(m)+1,card=document.createElement("button");card.className="item";card.type="button";card.innerHTML=`<span class="num">${String(n).padStart(2,"0")}</span><h3></h3><p></p><span class="tag">Buka materi ↗</span>`;card.querySelector("h3").textContent=m.title;card.querySelector("p").textContent=m.desc;card.addEventListener("click",()=>openMaterial(m));grid.appendChild(card);});}
 document.getElementById("search").addEventListener("input",e=>{const q=e.target.value.toLowerCase().trim();render(materials.filter(m=>(m.title+" "+m.desc).toLowerCase().includes(q)));});
 document.getElementById("close").addEventListener("click",()=>{viewer.classList.remove("show");pdf.src="about:blank";});render(materials);
-</script></body></html>
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));}));
+let fi=0,flipped=false;
+function showFlash(){const face=document.getElementById("flashFace");if(!flashcards.length){document.getElementById("flashTitle").textContent="Kartu belajar belum tersedia";face.textContent="Upload 13 PDF materi terlebih dahulu untuk membuat flashcard yang sesuai sumber.";document.getElementById("flashProgress").textContent="0 / 0 kartu";return;}const c=flashcards[fi];document.getElementById("flashTitle").textContent=c.topic||"Flashcard";face.textContent=flipped?c.back:c.front;document.getElementById("flip").textContent=flipped?"Lihat pertanyaan":"Lihat jawaban";document.getElementById("flashProgress").textContent=`${fi+1} / ${flashcards.length} kartu`;}
+function flip(){if(!flashcards.length)return;flipped=!flipped;showFlash();}
+document.getElementById("flip").addEventListener("click",flip);document.getElementById("flashFace").addEventListener("click",flip);document.getElementById("flashFace").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+document.getElementById("flashPrev").addEventListener("click",()=>{if(!flashcards.length)return;fi=(fi-1+flashcards.length)%flashcards.length;flipped=false;showFlash();});
+document.getElementById("flashNext").addEventListener("click",()=>{if(!flashcards.length)return;fi=(fi+1)%flashcards.length;flipped=false;showFlash();});
+document.getElementById("shuffle").addEventListener("click",()=>{if(!flashcards.length)return;for(let i=flashcards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flashcards[i],flashcards[j]]=[flashcards[j],flashcards[i]];}fi=0;flipped=false;showFlash();});
+let qi=0,answered=false;
+function showQuestion(){const q=quizData[qi];const box=document.getElementById("answers"),fb=document.getElementById("quizFeedback"),next=document.getElementById("nextQuestion");box.innerHTML="";fb.hidden=true;next.disabled=true;answered=false;if(!quizData.length){document.getElementById("quizTitle").textContent="Kuis belum tersedia";document.getElementById("question").textContent="Upload 13 PDF materi terlebih dahulu agar latihan soal dan pembahasannya benar-benar berdasarkan PPT.";document.getElementById("quizProgress").textContent="0 soal";return;}document.getElementById("quizTitle").textContent=q.topic||"Latihan soal";document.getElementById("question").textContent=q.question;document.getElementById("quizProgress").textContent=`Soal ${qi+1} dari ${quizData.length}`;q.options.forEach((opt,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+opt;b.addEventListener("click",()=>{if(answered)return;answered=true;[...box.children].forEach((el,j)=>{el.disabled=true;if(j===q.answer)el.classList.add("correct");else if(j===i)el.classList.add("wrong");});fb.hidden=false;fb.textContent=(i===q.answer?"Benar! 🎉 ":"Belum tepat. ")+(q.explanation||"");next.disabled=false;});box.appendChild(b);});}
+document.getElementById("nextQuestion").addEventListener("click",()=>{if(!quizData.length)return;qi=(qi+1)%quizData.length;showQuestion();});
+showFlash();showQuestion();
+</script>
+</body></html>
